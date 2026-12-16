@@ -683,7 +683,7 @@ A first public-quality release must demonstrate:
 - [x] Reference projects and initial license/source review recorded in [Reverse Engineering & Competitive Codebase Research](docs/REVERSE_ENGINEERING.md). Full feature-level review of every reference remains open.
 - [x] Baseline build/test results recorded: no target package manifest, build, lint, typecheck, or test commands existed before M1. First CI run now passes the new foundation checks.
 - [x] Initial architecture direction recorded; Node.js service foundation selected, with GUI-per-Bot isolation explicitly not yet implemented.
-- [ ] Stable foundation complete (initial Node.js service/test scaffold is in place; persistence, diagnostics, logging, migrations/backups and Windows lifecycle scripts remain).
+- [ ] Stable foundation complete (SQLite migrations, settings persistence, and Bot profile API are implemented on `feature/m1-durable-foundation`; CI validation is pending. Diagnostics, structured logging, backups, and Windows lifecycle scripts remain).
 - [ ] One dependable Bot complete.
 - [ ] One isolated graphical Bot PC complete.
 - [ ] Multi-Bot coordination and Quinn complete.
@@ -693,4 +693,4 @@ A first public-quality release must demonstrate:
 - [ ] Windows release and recovery workflows complete.
 - [ ] End-to-end acceptance suite passing.
 
-**Current verified status:** Initial M1 scaffold committed on `main`. GitHub Actions run [#49849192910](https://github.com/joshuazwoody-glitch/Grok-Bot-2.34.76.4/actions/runs/49849192910) completed successfully on 2026-12-16: `npm run check` and `npm run build` passed on Node 22. The four automated tests cover health response, JSON 404, invalid port rejection, and loopback default. No Bot, browser, scheduler, model provider, graphical computer, persistent settings/database, or multi-agent feature is implemented yet. The full reverse-engineering checklist remains open; the research document distinguishes inspected source from unverified runtime behavior.
+**Current verified status:** The initial Node.js HTTP scaffold on `main` passed GitHub Actions run [#49849192910](https://github.com/joshuazwoody-glitch/Grok-Bot-2.34.76.4/actions/runs/49849192910). The feature branch `feature/m1-durable-foundation` now contains a file-backed SQLite schema/migration layer, allowlisted settings repository/API, Bot profile CRUD repository/API, request-size and payload validation, and integration tests using real SQLite files and HTTP. These branch changes are implemented but are **not yet CI-verified**. Node support is pinned to `>=22.13.0` for `node:sqlite`. No model execution, browser, scheduler, graphical Bot PC, task engine, or multi-agent coordination is implemented. The reverse-engineering checklist remains open.
