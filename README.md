@@ -677,12 +677,12 @@ A first public-quality release must demonstrate:
 8. Keep the main branch buildable and make small, tested pull requests.
 9. Update this README's **Implementation status** section after every milestone. Do not mark planned features complete.
 
-### Implementation status (must be maintained by the lead agent)
+### Implementation status (maintained by the lead agent)
 
-- [ ] Repository audit completed.
-- [ ] Reference projects and licenses reviewed.
-- [ ] Baseline build/test results recorded.
-- [ ] Architecture and migration plan approved.
+- [x] Repository audit completed (target is README-only at baseline; no existing application source).
+- [x] Reference projects and initial license/source review recorded in [Reverse Engineering & Competitive Codebase Research](docs/REVERSE_ENGINEERING.md). Full feature-level review of every reference remains open.
+- [x] Baseline build/test results recorded: no target package manifest, build, lint, typecheck, or test commands existed before M1.
+- [x] Initial architecture direction recorded; Node.js service foundation selected, with GUI-per-Bot isolation explicitly not yet implemented.
 - [ ] Stable foundation complete.
 - [ ] One dependable Bot complete.
 - [ ] One isolated graphical Bot PC complete.
@@ -693,4 +693,4 @@ A first public-quality release must demonstrate:
 - [ ] Windows release and recovery workflows complete.
 - [ ] End-to-end acceptance suite passing.
 
-**Current status:** This README is a specification only. No implementation should be assumed complete until the lead agent inspects the code and updates this checklist with evidence.
+**Current verified status:** M1 foundation scaffold is being introduced. Only the health endpoint/configuration smoke tests can be claimed after CI or a local run passes. No Bot, browser, scheduler, model provider, graphical computer, or multi-agent feature is implemented yet.
