@@ -16,7 +16,7 @@ test("health endpoint reports a real running server and version", async (t) => {
     ok: true,
     app: "Grok-Bot",
     version: "test",
-    mode: "foundation",
+    mode: "local-foundation",
   });
 });
 
