@@ -62,3 +62,24 @@ test("settings API persists allowlisted values and refuses secrets", async (t) =
   response = await fetch(base + "/api/settings");
   assert.equal((await response.json()).theme, "dark");
 });
+
+test("Bot profiles survive a real HTTP server restart", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "grokbot-restart-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const config = { host: "127.0.0.1", port: 0, appName: "Grok-Bot", version: "test", databasePath: join(dir, "restart.sqlite") };
+  const first = createAppServer(config);
+  await new Promise((resolve) => first.listen(0, "127.0.0.1", resolve));
+  const firstBase = `http://127.0.0.1:${first.address().port}`;
+  const createdResponse = await fetch(firstBase + "/api/bots", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Persistent worker" }) });
+  assert.equal(createdResponse.status, 201);
+  const created = await createdResponse.json();
+  await new Promise((resolve, reject) => first.close((error) => error ? reject(error) : resolve()));
+
+  const second = createAppServer(config);
+  await new Promise((resolve) => second.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve, reject) => second.close((error) => error ? reject(error) : resolve())));
+  const secondBase = `http://127.0.0.1:${second.address().port}`;
+  const response = await fetch(secondBase + "/api/bots/" + created.id);
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).name, "Persistent worker");
+});
