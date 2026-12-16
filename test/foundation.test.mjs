@@ -4,7 +4,7 @@ import { createAppServer } from "../src/server.mjs";
 import { readConfig } from "../src/config.mjs";
 
 test("health endpoint reports a real running server and version", async (t) => {
-  const server = createAppServer({ host: "127.0.0.1", port: 0, appName: "Grok-Bot", version: "test" });
+  const server = createAppServer({ host: "127.0.0.1", port: 0, appName: "Grok-Bot", version: "test", databasePath: ":memory:" });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   t.after(() => new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve())));
 
