@@ -1,14 +1,13 @@
 import { DatabaseSync } from "node:sqlite";
-import { mkdir } from "node:fs/promises";
+import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 export const CURRENT_SCHEMA_VERSION = 1;
 
 export function openDatabase(databasePath = resolve(process.cwd(), "data", "grokbot.sqlite")) {
   if (databasePath !== ":memory:") {
-    // The synchronous SQLite driver opens the file after its parent directory exists.
-    // Callers should use openDatabaseAsync when the directory may not exist.
     const absolute = resolve(databasePath);
+    mkdirSync(dirname(absolute), { recursive: true });
     const db = new DatabaseSync(absolute);
     configure(db);
     migrate(db);
